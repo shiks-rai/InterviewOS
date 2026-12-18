@@ -1,0 +1,81 @@
+[
+  {"id": "ml-001", "role": "ML Engineer", "topic": "overfitting", "difficulty": "easy", "question": "In your own words, what is overfitting, and how would you spot it from your training and validation results?"},
+  {"id": "ml-002", "role": "ML Engineer", "topic": "overfitting", "difficulty": "medium", "question": "Your model gets 98% accuracy on training data but 70% on validation. Walk me through how you'd figure out what's wrong and fix it."},
+  {"id": "ml-003", "role": "ML Engineer", "topic": "overfitting", "difficulty": "hard", "question": "You've added regularization and more data, but validation performance still lags far behind training. What else could explain the gap, including problems with the data split itself?"},
+
+  {"id": "ml-004", "role": "ML Engineer", "topic": "evaluation metrics", "difficulty": "easy", "question": "What's the difference between precision and recall? Give an example where you'd care more about one than the other."},
+  {"id": "ml-005", "role": "ML Engineer", "topic": "evaluation metrics", "difficulty": "medium", "question": "Why can accuracy be misleading? Tell me about a project where you had to choose a different metric and why."},
+  {"id": "ml-006", "role": "ML Engineer", "topic": "evaluation metrics", "difficulty": "hard", "question": "Your model has a strong ROC-AUC, but the business team says it isn't useful in practice. How could both be true, and what would you check?"},
+
+  {"id": "ml-007", "role": "ML Engineer", "topic": "feature engineering", "difficulty": "easy", "question": "What is feature engineering, and why can it matter more than the choice of model?"},
+  {"id": "ml-008", "role": "ML Engineer", "topic": "feature engineering", "difficulty": "medium", "question": "Pick one of your projects. Which features did you create or change, and how did you know they actually helped?"},
+  {"id": "ml-009", "role": "ML Engineer", "topic": "feature engineering", "difficulty": "hard", "question": "A feature gives a huge jump in validation accuracy, almost too good to be true. How would you check whether it's leaking information about the target?"},
+
+  {"id": "ml-010", "role": "ML Engineer", "topic": "data preprocessing", "difficulty": "easy", "question": "What are some common ways to handle missing values, and how do you decide which one to use?"},
+  {"id": "ml-011", "role": "ML Engineer", "topic": "data preprocessing", "difficulty": "medium", "question": "Why should scaling or other preprocessing be fitted only on the training data? What goes wrong if you fit it on the whole dataset?"},
+  {"id": "ml-012", "role": "ML Engineer", "topic": "data preprocessing", "difficulty": "hard", "question": "You have a categorical column with thousands of unique values. How would you encode it, and what trade-offs come with each option?"},
+
+  {"id": "ml-013", "role": "ML Engineer", "topic": "cross-validation", "difficulty": "easy", "question": "What is k-fold cross-validation, and why is it better than a single train/test split?"},
+  {"id": "ml-014", "role": "ML Engineer", "topic": "cross-validation", "difficulty": "medium", "question": "When would normal k-fold cross-validation give you a misleading result? How would you change your approach for time-based data?"},
+  {"id": "ml-015", "role": "ML Engineer", "topic": "cross-validation", "difficulty": "hard", "question": "Your cross-validation scores vary a lot from fold to fold. What does that tell you, and what would you investigate?"},
+
+  {"id": "ml-016", "role": "ML Engineer", "topic": "hyperparameter tuning", "difficulty": "easy", "question": "What's the difference between a model parameter and a hyperparameter? Give an example of each."},
+  {"id": "ml-017", "role": "ML Engineer", "topic": "hyperparameter tuning", "difficulty": "medium", "question": "Compare grid search and random search. Which would you pick with a limited compute budget, and why?"},
+  {"id": "ml-018", "role": "ML Engineer", "topic": "hyperparameter tuning", "difficulty": "hard", "question": "After heavy tuning, your test score is noticeably worse than your best validation score. What might have happened, and how would you avoid it next time?"},
+
+  {"id": "ml-019", "role": "ML Engineer", "topic": "model selection", "difficulty": "easy", "question": "When would you choose a simple model like logistic regression over a more complex one like a random forest?"},
+  {"id": "ml-020", "role": "ML Engineer", "topic": "model selection", "difficulty": "medium", "question": "Explain the bias-variance trade-off using a model you've actually built."},
+  {"id": "ml-021", "role": "ML Engineer", "topic": "model selection", "difficulty": "hard", "question": "Two models score almost the same on validation. What else would you compare before choosing one to put into production?"},
+
+  {"id": "ml-022", "role": "ML Engineer", "topic": "deployment", "difficulty": "easy", "question": "What changes when a model goes from a notebook to being used by real users?"},
+  {"id": "ml-023", "role": "ML Engineer", "topic": "deployment", "difficulty": "medium", "question": "Tell me how you deployed one of your projects. What broke or surprised you once it was live?"},
+  {"id": "ml-024", "role": "ML Engineer", "topic": "deployment", "difficulty": "hard", "question": "A model that worked well at launch slowly gets worse over a few months. How would you detect this, and what would you do about it?"},
+
+  {"id": "ml-025", "role": "ML Engineer", "topic": "imbalanced data", "difficulty": "easy", "question": "What is class imbalance, and why does it cause problems for a classifier?"},
+  {"id": "ml-026", "role": "ML Engineer", "topic": "imbalanced data", "difficulty": "medium", "question": "Only 2% of your examples are positive. What techniques would you try, and how would you judge whether they worked?"},
+  {"id": "ml-027", "role": "ML Engineer", "topic": "imbalanced data", "difficulty": "hard", "question": "You oversampled the minority class and recall shot up, but the model performs badly in production. What might have gone wrong?"},
+
+  {"id": "ml-028", "role": "ML Engineer", "topic": "deep learning and LLMs", "difficulty": "easy", "question": "In simple terms, what are embeddings, and why are they useful?"},
+  {"id": "ml-029", "role": "ML Engineer", "topic": "deep learning and LLMs", "difficulty": "medium", "question": "If you built something using an LLM API, how did you make sure the output was reliable enough to use, for example when you needed structured data back?"},
+  {"id": "ml-030", "role": "ML Engineer", "topic": "deep learning and LLMs", "difficulty": "hard", "question": "When would you use retrieval (RAG) instead of fine-tuning a model? How would you test whether retrieval is actually improving the answers?"},
+
+  {"id": "da-001", "role": "Data Analyst", "topic": "SQL joins", "difficulty": "easy", "question": "Explain the difference between an INNER JOIN and a LEFT JOIN with a simple example."},
+  {"id": "da-002", "role": "Data Analyst", "topic": "SQL joins", "difficulty": "medium", "question": "You join an orders table to a customers table and your total revenue suddenly doubles. What probably happened, and how would you check?"},
+  {"id": "da-003", "role": "Data Analyst", "topic": "SQL joins", "difficulty": "hard", "question": "How would you find customers who signed up but never placed an order? Give two different ways to write it and say which you'd prefer."},
+
+  {"id": "da-004", "role": "Data Analyst", "topic": "SQL aggregations", "difficulty": "easy", "question": "What's the difference between WHERE and HAVING?"},
+  {"id": "da-005", "role": "Data Analyst", "topic": "SQL aggregations", "difficulty": "medium", "question": "Write a query to find the top 3 product categories by revenue for each month. Talk me through your approach."},
+  {"id": "da-006", "role": "Data Analyst", "topic": "SQL aggregations", "difficulty": "hard", "question": "COUNT(*), COUNT(column) and COUNT(DISTINCT column) give three different numbers on the same table. Explain why, and when each one is the right choice."},
+
+  {"id": "da-007", "role": "Data Analyst", "topic": "window functions", "difficulty": "easy", "question": "What does a window function do that GROUP BY can't?"},
+  {"id": "da-008", "role": "Data Analyst", "topic": "window functions", "difficulty": "medium", "question": "How would you calculate a running total of daily sales, and a 7-day moving average?"},
+  {"id": "da-009", "role": "Data Analyst", "topic": "window functions", "difficulty": "hard", "question": "Explain the difference between ROW_NUMBER, RANK and DENSE_RANK, and describe a real situation where picking the wrong one would give a wrong answer."},
+
+  {"id": "da-010", "role": "Data Analyst", "topic": "data cleaning", "difficulty": "easy", "question": "What are the first things you check when you get a new dataset?"},
+  {"id": "da-011", "role": "Data Analyst", "topic": "data cleaning", "difficulty": "medium", "question": "Your dataset has duplicate rows, inconsistent date formats and some impossible values like negative ages. How would you handle each one?"},
+  {"id": "da-012", "role": "Data Analyst", "topic": "data cleaning", "difficulty": "hard", "question": "Two source systems disagree on the number of active customers. How would you work out which one is right, or whether both are right in different ways?"},
+
+  {"id": "da-013", "role": "Data Analyst", "topic": "exploratory data analysis", "difficulty": "easy", "question": "What is exploratory data analysis, and what are you trying to learn from it?"},
+  {"id": "da-014", "role": "Data Analyst", "topic": "exploratory data analysis", "difficulty": "medium", "question": "Tell me about something unexpected you found while exploring data in one of your projects. How did it change what you did next?"},
+  {"id": "da-015", "role": "Data Analyst", "topic": "exploratory data analysis", "difficulty": "hard", "question": "You find a strong correlation between two variables. What would you do before telling stakeholders that one causes the other?"},
+
+  {"id": "da-016", "role": "Data Analyst", "topic": "statistics", "difficulty": "easy", "question": "When would you report the median instead of the mean?"},
+  {"id": "da-017", "role": "Data Analyst", "topic": "statistics", "difficulty": "medium", "question": "Explain a p-value to someone without a stats background, and say what it does not tell you."},
+  {"id": "da-018", "role": "Data Analyst", "topic": "statistics", "difficulty": "hard", "question": "Each team's conversion rate went up this quarter, but the overall company rate went down. How is that possible?"},
+
+  {"id": "da-019", "role": "Data Analyst", "topic": "A/B testing", "difficulty": "easy", "question": "What is an A/B test, and why do we split users randomly?"},
+  {"id": "da-020", "role": "Data Analyst", "topic": "A/B testing", "difficulty": "medium", "question": "A product manager wants to stop a test after two days because the new version looks like it's winning. What would you tell them?"},
+  {"id": "da-021", "role": "Data Analyst", "topic": "A/B testing", "difficulty": "hard", "question": "A test shows a significant increase in clicks but no change in purchases. How would you interpret that, and what would you recommend?"},
+
+  {"id": "da-022", "role": "Data Analyst", "topic": "business metrics and KPIs", "difficulty": "easy", "question": "What makes a good KPI? Give an example of a bad one."},
+  {"id": "da-023", "role": "Data Analyst", "topic": "business metrics and KPIs", "difficulty": "medium", "question": "Daily active users dropped 15% last week. How would you investigate the cause?"},
+  {"id": "da-024", "role": "Data Analyst", "topic": "business metrics and KPIs", "difficulty": "hard", "question": "How would you define and measure customer churn for a subscription business? What choices in the definition change the number?"},
+
+  {"id": "da-025", "role": "Data Analyst", "topic": "dashboards and visualization", "difficulty": "easy", "question": "When would you use a bar chart versus a line chart?"},
+  {"id": "da-026", "role": "Data Analyst", "topic": "dashboards and visualization", "difficulty": "medium", "question": "How would you design a dashboard for a sales manager? What would you put at the top, and what would you leave out?"},
+  {"id": "da-027", "role": "Data Analyst", "topic": "dashboards and visualization", "difficulty": "hard", "question": "Stakeholders say the dashboard you built isn't being used. How would you find out why and fix it?"},
+
+  {"id": "da-028", "role": "Data Analyst", "topic": "Python and pandas", "difficulty": "easy", "question": "What's the difference between merge and concat in pandas?"},
+  {"id": "da-029", "role": "Data Analyst", "topic": "Python and pandas", "difficulty": "medium", "question": "How would you use groupby to find each customer's first purchase date and total spend?"},
+  {"id": "da-030", "role": "Data Analyst", "topic": "data storytelling", "difficulty": "hard", "question": "Your analysis shows something leadership won't want to hear. How would you present it so they act on it?"}
+]

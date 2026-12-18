@@ -2,12 +2,16 @@ import os
 from openai import OpenAI
 from dotenv import load_dotenv
 import json
+from retriever import retrieve_questions
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
+# Set USE_QUESTION_BANK=0 in your .env to switch the question bank off (handy for before/after testing)
+USE_QUESTION_BANK = os.getenv("USE_QUESTION_BANK", "1") == "1"
 
-def build_system_prompt(resume_data, difficulty="medium", role="ML Engineer", company="General"):
+
+def build_system_prompt(resume_data, difficulty="medium", role="ML Engineer", company="General", bank_questions=None):
     role_instructions = {
         "ML Engineer": """
 Focus on: model architecture, training pipelines, evaluation metrics, overfitting/underfitting,
@@ -29,6 +33,21 @@ data storytelling, KPIs, Power BI / Tableau.
         "General": "Ask balanced technical questions suitable for most companies."
     }
 
+    # The retrieved questions from the question bank (empty if the bank is off or unavailable)
+    bank_section = ""
+    if bank_questions:
+        listed = "\n".join(f"- [{q['topic']}] {q['question']}" for q in bank_questions)
+        bank_section = f"""
+Question bank (curated questions that fit this candidate):
+{listed}
+
+How to use the question bank:
+- Strongly prefer one of these questions. Only write your own if none of them are relevant at all
+- Pick the one that has NOT been covered yet in the conversation
+- Adapt its wording to refer to the candidate's actual projects or skills where it makes sense
+- Ask a single focused question, never a multi-part one
+"""
+
     return f"""
 You are a strict but fair technical interviewer at {company}.
 
@@ -45,7 +64,7 @@ Role being interviewed for: {role}
 Company style: {company_instructions.get(company, company_instructions['General'])}
 
 Current difficulty: {difficulty.upper()}
-
+{bank_section}
 Rules:
 1. Ask ONE question at a time
 2. Base questions on their actual resume — reference specific projects and skills
@@ -87,7 +106,11 @@ Return ONLY this JSON, nothing else:
 
 
 def get_next_question(messages, resume_data, difficulty, role="ML Engineer", company="General"):
-    system = build_system_prompt(resume_data, difficulty, role, company)
+    bank_questions = []
+    if USE_QUESTION_BANK:
+        bank_questions = retrieve_questions(resume_data, role, difficulty)
+
+    system = build_system_prompt(resume_data, difficulty, role, company, bank_questions)
     full_messages = [{"role": "system", "content": system}] + messages
 
     response = client.chat.completions.create(
