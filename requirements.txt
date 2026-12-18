@@ -4,3 +4,5 @@ pymupdf
 plotly
 fpdf2
 python-dotenv
+chromadb
+numpy

@@ -1,4 +1,5 @@
 import os
+import json
 from functools import lru_cache
 import chromadb
 from openai import OpenAI
@@ -10,12 +11,31 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 _collection = None
 
 
+def _build_bank(db):
+    """Create the question bank from question_bank.json (used when none exists yet, e.g. on Streamlit Cloud)."""
+    with open("question_bank.json", encoding="utf-8") as f:
+        questions = json.load(f)
+    texts = [f"{q['topic']}: {q['question']}" for q in questions]
+    response = client.embeddings.create(model="text-embedding-3-small", input=texts)
+    collection = db.create_collection("question_bank", metadata={"hnsw:space": "cosine"})
+    collection.add(
+        ids=[q["id"] for q in questions],
+        documents=[q["question"] for q in questions],
+        embeddings=[item.embedding for item in response.data],
+        metadatas=[{"role": q["role"], "topic": q["topic"], "difficulty": q["difficulty"]} for q in questions],
+    )
+    return collection
+
+
 def _get_collection():
-    """Open the Chroma question bank once and reuse it."""
+    """Open the Chroma question bank once and reuse it. Build it first if it doesn't exist."""
     global _collection
     if _collection is None:
         db = chromadb.PersistentClient(path="chroma_db")
-        _collection = db.get_collection("question_bank")
+        try:
+            _collection = db.get_collection("question_bank")
+        except Exception:
+            _collection = _build_bank(db)
     return _collection
 
 
